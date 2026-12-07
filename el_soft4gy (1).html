@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-SOFT4GY | السوفتجي - أدوات التحليل الجنائي الرقمي وبرمجيات الهواتف</title>
+    <!-- استيراد خط Cairo و Orbitron من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#070B14',
+                            dark: '#090e1c',
+                            card: '#0d152a',
+                            cyan: '#00F0FF',
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            whatsapp: '#25D366',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'whatsapp-pulse': 'whatsappPulse 2.5s infinite',
+                    },
+                    keyframes: {
+                        whatsappPulse: {
+                            '0%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.65)' },
+                            '70%': { boxShadow: '0 0 0 16px rgba(37, 211, 102, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خلفية شبكية تقنية مع إضاءة نيون */
+        body {
+            background-color: #070B14;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 45%),
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* تصميم البطاقات الزجاجية الداكنة */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.85) 0%, rgba(9, 14, 28, 0.95) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.65);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.18), inset 0 1px 0 0 rgba(0, 240, 255, 0.25);
+            transform: translateY(-4px);
+        }
+
+        /* توهج النص النيون */
+        .neon-text {
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+        }
+
+        /* زر نيون متوهج */
+        .btn-neon {
+            background: linear-gradient(90deg, #0284c7 0%, #00d2ff 100%);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* زر واتساب متوهج */
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            box-shadow: 0 0 18px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            box-shadow: 0 0 28px rgba(37, 211, 102, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- إشعار Toast عند نسخ الروابط -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 bg-slate-900/95 border border-cyan-400/70 text-white px-5 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(0,240,255,0.35)] backdrop-blur-md">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </span>
+            <div>
+                <p id="toast-title" class="font-bold text-sm text-cyan-300">تم نسخ الرابط بنجاح!</p>
+                <p id="toast-desc" class="text-xs text-slate-300">الرابط جاهز الآن للّصق في مدير التحميلات.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر (Header / Navbar) -->
+    <header class="sticky top-0 z-40 bg-cyber-black/80 backdrop-blur-xl border-b border-cyan-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار: EL-SOFT4GY | السوفتجي مع أيقونة رقاقة إلكترونية وكابل بيانات -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.2)] group-hover:border-cyan-400 transition-all">
+                        <!-- أيقونة رقاقة إلكترونية + مسار كابل بيانات -->
+                        <svg class="w-6 h-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="6" width="12" height="12" rx="2" class="fill-cyan-500/10"/>
+                            <rect x="9" y="9" width="6" height="6" rx="1"/>
+                            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-mono font-bold text-lg sm:text-xl tracking-wider text-white group-hover:text-cyan-300 transition-colors">
+                            EL-SOFT<span class="text-cyan-400">4</span>GY
+                        </span>
+                        <span class="text-xs font-bold text-slate-400 tracking-wide">السوفتجي لبرمجيات الهواتف</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل السريعة (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors py-2">الرئيسية</a>
+                    <a href="#tools" class="hover:text-cyan-400 transition-colors py-2">الأدوات المتاحة</a>
+                    <a href="#specs" class="hover:text-cyan-400 transition-colors py-2">المميزات التقنية</a>
+                    <a href="#support" class="hover:text-cyan-400 transition-colors py-2">الدعم والتواصل</a>
+                </nav>
+
+                <!-- زر بارز للانضمام أو التواصل المباشر + زر القائمة للموبايل -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/201023586769?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%D8%AC%D9%8A%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] border border-[#25D366]/50 font-bold text-xs sm:text-sm transition-all shadow-[0_0_15px_rgba(37,211,102,0.18)]">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>تواصل واتساب</span>
+                    </a>
+
+                    <!-- زر فتح قائمة الموبايل -->
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-cyan-400 hover:border-cyan-500/50 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-cyan-500/20 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-semibold">الرئيسية</a>
+            <a href="#tools" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-semibold">الأدوات المتاحة</a>
+            <a href="#specs" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-semibold">المميزات التقنية</a>
+            <a href="#support" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 font-semibold">الدعم والتواصل</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+        <!-- إضاءة خلفية ديكورية -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- شارة علوية تقنية -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-bold mb-6 shadow-[0_0_20px_rgba(0,240,255,0.12)]">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>منصة السوفتجي الاحترافية • إصدارات مختبرة 100%</span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight max-w-4xl mx-auto mb-6">
+                أقوى أدوات <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 via-cyan-400 to-blue-500 neon-text">التحليل الجنائي الرقمي</span> واستخراج البيانات الاحترافية
+            </h1>
+
+            <!-- الوصف المختصر -->
+            <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10">
+                بوابتك التقنية المتخصصة للحصول على أقوى حزم السوفت وير المختبرة لفك التشفير، استخراج البيانات المحذوفة، وتحليل أنظمة الهواتف الذكية بأعلى دقة وسرعة لمحترفي الصيانة والتحليل الرقمي.
+            </p>
+
+            <!-- أزرار الدعوة لاتخاذ إجراء (CTA) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#tools" class="w-full sm:w-auto btn-neon text-slate-950 font-extrabold px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    <span>استعراض الأدوات</span>
+                </a>
+                <a href="#tools" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 hover:border-cyan-400/50 font-bold text-base flex items-center justify-center gap-2.5 transition-all">
+                    <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>تحميل مباشر</span>
+                </a>
+            </div>
+
+            <!-- شريط إحصائيات تقنية سريعة -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-14 pt-8 border-t border-slate-800/80">
+                <div class="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">نسخ مجربة ومستقرة</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">iOS / Android</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">دعم شامل للأنظمة</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">Win 10/11</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">توافق مع نواة x64</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/60">
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">Direct</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">روابط تحميل سريعة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عرض الأدوات (Tools Showcase Cards) -->
+    <section id="tools" class="py-16 lg:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest font-bold">// DIGITAL FORENSICS SUITE</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 mb-4">الأدوات الاحترافية المتاحة للتحميل</h2>
+                <p class="text-slate-400 text-sm sm:text-base">تم فحص وتجربة جميع الحزم البرمجية أدناه للتأكد من كفاءة التشغيل واستقرار الأداء على بيئات العمل الاحترافية.</p>
+            </div>
+
+            <!-- شبكة البطاقتين -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+
+                <!-- البطاقة الأولى: Oxygen Forensic Detective 18.3.1.96 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- شريط علوي متوهج -->
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-80"></div>
+
+                    <div>
+                        <!-- الشارة العلوية + رقم الإصدار -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span>Tested & Verified | نسخه مجربة</span>
+                            </span>
+                            <span class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-800/90 text-cyan-300 border border-slate-700">v18.3.1.96</span>
+                        </div>
+
+                        <!-- شعار مخصص يحاكي Oxygen Forensics (أزرق داكن وأبيض مع المحقق والعدسة المكبرة) -->
+                        <div class="w-full rounded-2xl bg-[#041836] border border-cyan-400/50 p-6 mb-6 flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.14)] relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400/10 via-transparent to-blue-500/10 pointer-events-none"></div>
+                            <svg viewBox="0 0 460 155" class="w-full max-w-[375px] h-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                                <!-- أيقونة المحقق الكلاسيكي والعدسة المكبرة باللون الأبيض النقي على اليسار -->
+                                <g fill="#ffffff">
+                                    <!-- قبعة المحقق (Deerstalker) والرأس والياقة المرفوعة -->
+                                    <path d="M56 22c-15 0-27 10-29 24-2 10 1 20 4 29-7 6-9 15-6 24 4 12 13 24 18 37 1 2 3 2 4 0 5-9 11-16 20-19-7-9-16-16-24-24-4-4-6-8-6-13 8 9 20 17 31 25 1 1 3 0 3-1 1-7 7-13 14-15 6-1 9-5 8-9-2-5-8-6-13-4 4-4 6-8 6-13 0-3-1-6-2-9h10c2 0 4-2 3-4-3-4-6-6-10-7-2-10-11-16-21-16z"/>
+                                    <!-- الذراع واليد ممسكة بالعدسة المكبرة -->
+                                    <path d="M104 46c-6 0-10 8-10 19 0 5 1 9 2 13l-5 7c-3-1-7 1-8 5-2 6-6 11-10 15-5 5-9 9-13 15-1 2 0 3 2 3 13-1 25-5 34-12 3-2 4-6 3-9 5-4 7-9 6-15-1-3-2-6-2-9 5-4 8-10 8-19 0-11-4-18-9-18zm0 5c2 0 5 6 5 14s-3 14-5 14-5-6-5-14 3-14 5-14z"/>
+                                </g>
+                                <!-- نص OXYGEN العريض -->
+                                <text x="142" y="72" fill="#ffffff" font-family="'Cairo', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="48" letter-spacing="2.5">OXYGEN</text>
+                                <!-- نص FORENSICS الخفيف -->
+                                <text x="144" y="106" fill="#f1f5f9" font-family="'Cairo', 'Segoe UI', Arial, sans-serif" font-weight="300" font-size="27" letter-spacing="5.5">FORENSICS</text>
+                                <!-- شارة الإصدار المضيئة -->
+                                <rect x="144" y="118" width="165" height="22" rx="6" fill="#00F0FF" fill-opacity="0.16" stroke="#00F0FF" stroke-width="1"/>
+                                <text x="226" y="133" text-anchor="middle" fill="#00F0FF" font-family="'Orbitron', monospace" font-weight="700" font-size="11.5" letter-spacing="1">DETECTIVE 18.3.1.96</text>
+                            </svg>
+                        </div>
+
+                        <!-- عنوان الأداة -->
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3 font-mono tracking-tight">
+                            Oxygen Forensic Detective 18.3.1.96
+                        </h3>
+
+                        <!-- وصف الأداة -->
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            الحل المتكامل للتحليل الجنائي الرقمي واستخراج البيانات من الهواتف الذكية، السحابة الإلكترونية، الطائرات المسيرة، وتطبيقات المراسلة المشفرة.
+                        </p>
+
+                        <!-- أبرز المميزات -->
+                        <div class="space-y-3 mb-8 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/90">
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-slate-200 text-sm">استخراج البيانات المادية والمنطقية لأحدث إصدارات Android و iOS.</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-slate-200 text-sm">تحليل بيانات التطبيقات والنسخ الاحتياطية وكلمات المرور.</span>
+                            </div>
+                    <!-- أزرار التحميل ونسخ الرابط وطلب الدعم واتساب -->
+                    <div class="space-y-3 pt-2">
+                        <a href="https://www.mediafire.com/file/cfgpqgcvkv1rmwt/Oxygen_Forensic_Detective_18.3.1.96_tested.rar/file?action=check" target="_blank" rel="noopener noreferrer" class="w-full btn-neon text-slate-950 font-extrabold py-4 px-5 rounded-2xl flex items-center justify-center gap-3 text-sm sm:text-base">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>تحميل Oxygen Forensic 18.3.1.96</span>
+                        </a>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyDownloadLink('https://www.mediafire.com/file/cfgpqgcvkv1rmwt/Oxygen_Forensic_Detective_18.3.1.96_tested.rar/file?action=check', 'Oxygen Forensic Detective 18.3.1.96')" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>نسخ رابط التحميل</span>
+                            </button>
+
+                            <a href="https://wa.me/201023586769?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%D8%AC%D9%8A%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AF%D8%B9%D9%85%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D9%84%D8%A3%D8%AF%D8%A7%D8%A9%20Oxygen%20Forensic%20Detective%2018.3.1.96" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/50 text-[#25D366] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                </svg>
+                                <span>طلب تفعيل / دعم واتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- البطاقة الثانية: Keygen XRY Pro 11.5.5 -->
+                <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <!-- شريط علوي متوهج -->
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-80"></div>
+
+                    <div>
+                        <!-- الشارة العلوية + رقم الإصدار -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold">
+                                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                                </svg>
+                                <span>Pro Activation | تفعيل احترافي</span>
+                            </span>
+                            <span class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-800/90 text-cyan-300 border border-slate-700">v11.5.5 Pro</span>
+                        </div>
+
+                        <!-- شعار دائري معدني أزرق متوهج يحاكي XRY Pro 11.5.5 -->
+                        <div class="w-full rounded-2xl bg-gradient-to-b from-slate-900 to-[#060d1f] border border-cyan-500/30 p-4 mb-6 flex items-center justify-center shadow-inner relative overflow-hidden">
+                            <svg viewBox="0 0 220 220" class="w-40 h-40 sm:w-44 sm:h-44 drop-shadow-[0_0_18px_rgba(0,180,255,0.45)]" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="xryBg" cx="35%" cy="25%" r="75%">
+                                        <stop offset="0%" stop-color="#1e4e79"/>
+                                        <stop offset="55%" stop-color="#0b1d36"/>
+                                        <stop offset="100%" stop-color="#040a17"/>
+                                    </radialGradient>
+                                    <linearGradient id="metalSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="50%" stop-color="#cbd5e1"/>
+                                        <stop offset="100%" stop-color="#64748b"/>
+                                    </linearGradient>
+                                    <linearGradient id="neonBlueNum" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="45%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#7dd3fc"/>
+                                        <stop offset="50%" stop-color="#0284c7"/>
+                                        <stop offset="100%" stop-color="#38bdf8"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- الإطار الدائري الخارجي -->
+                                <circle cx="110" cy="110" r="102" fill="url(#xryBg)" stroke="url(#ringGrad)" stroke-width="5"/>
+                                <!-- انعكاس ضوئي قطري -->
+                                <path d="M40 30 L95 15 L185 165 L140 195 Z" fill="#ffffff" fill-opacity="0.04"/>
+                                <!-- الخط المعدني العلوي -->
+                                <rect x="34" y="45" width="152" height="6" rx="2" fill="url(#metalSilver)"/>
+                                <!-- نص XRY المعدني -->
+                                <text x="110" y="92" text-anchor="middle" fill="url(#metalSilver)" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="4">XRY</text>
+                                <!-- الخط المعدني السفلي -->
+                                <rect x="34" y="101" width="152" height="6" rx="2" fill="url(#metalSilver)"/>
+                                <!-- كلمة Pro -->
+                                <text x="110" y="128" text-anchor="middle" fill="url(#metalSilver)" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1">Pro</text>
+                                <!-- رقم الإصدار المتوهج 11.5.5 -->
+                                <text x="110" y="170" text-anchor="middle" fill="url(#neonBlueNum)" stroke="#bae6fd" stroke-width="0.6" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="1">11.5.5</text>
+                                <!-- توهج أفقي أسفل الرقم -->
+                                <ellipse cx="110" cy="176" rx="68" ry="2.5" fill="#38bdf8" opacity="0.85"/>
+                            </svg>
+                        </div>
+
+                        <!-- عنوان الأداة -->
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3 font-mono tracking-tight">
+                            Keygen XRY Pro 11.5.5
+                        </h3>
+
+                        <!-- وصف الأداة -->
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            أداة التفعيل الاحترافية لمنظومة XRY Pro المتخصصة في فحص واستخراج الأدلة الرقمية من الأجهزة المحمولة بسرعة وأمان.
+                        </p>
+
+                        <!-- أبرز المميزات -->
+                        <div class="space-y-3 mb-8 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/90">
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-slate-200 text-sm">تفعيل كامل وشامل لجميع خصائص حزمة XRY Pro 11.5.5.</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-slate-200 text-sm">واجهة تشغيل سريعة ومستقرة متوافقة مع أنظمة ويندوز.</span>
+                            </div>
+                    <!-- أزرار التحميل ونسخ الرابط وطلب الدعم واتساب -->
+                    <div class="space-y-3 pt-2">
+                        <a href="https://drive.google.com/file/d/1k-HFWXnvcgs2lCMVrtNXw6dBwv96MHrM/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full btn-neon text-slate-950 font-extrabold py-4 px-5 rounded-2xl flex items-center justify-center gap-3 text-sm sm:text-base">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>تحميل Keygen XRY Pro 11.5.5</span>
+                        </a>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyDownloadLink('https://drive.google.com/file/d/1k-HFWXnvcgs2lCMVrtNXw6dBwv96MHrM/view?usp=drive_link', 'Keygen XRY Pro 11.5.5')" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>نسخ رابط التحميل</span>
+                            </button>
+
+                            <a href="https://wa.me/201023586769?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%D8%AC%D9%8A%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AF%D8%B9%D9%85%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D9%84%D8%A3%D8%AF%D8%A7%D8%A9%20Keygen%20XRY%20Pro%2011.5.5" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/50 text-[#25D366] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                </svg>
+                                <span>طلب تفعيل / دعم واتساب</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مقارنة سريعة ومميزات تقنية (Technical Highlights) -->
+    <section id="specs" class="py-16 lg:py-20 bg-slate-950/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-cyan-400 font-mono text-xs sm:text-sm uppercase tracking-widest font-bold">// SYSTEM REQUIREMENTS & SPECS</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-3">المواصفات الفنية ومتطلبات التشغيل</h2>
+                <p class="text-slate-400 text-sm sm:text-base">مقارنة تقنية سريعة لمساعدة فنيي السوفت وير في تجهيز بيئة العمل المثالية.</p>
+            </div>
+
+            <!-- جدول المقارنة المتجاوب -->
+            <div class="overflow-x-auto rounded-2xl border border-cyan-500/20 bg-slate-900/60 backdrop-blur-md shadow-xl mb-10">
+                <table class="w-full text-right border-collapse min-w-[600px]">
+                    <thead>
+                        <tr class="bg-slate-900/95 border-b border-cyan-500/25 text-cyan-300 text-sm">
+                            <th class="py-4 px-6 font-bold">المعيار التقني</th>
+                            <th class="py-4 px-6 font-mono font-bold">Oxygen Forensic Detective 18.3.1.96</th>
+                            <th class="py-4 px-6 font-mono font-bold">Keygen XRY Pro 11.5.5</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-sm text-slate-200">
+                        <tr class="hover:bg-slate-800/30 transition-colors">
+                            <td class="py-4 px-6 font-bold text-slate-300">الوظيفة الأساسية</td>
+                            <td class="py-4 px-6">منصة تحليل جنائي واستخراج بيانات شاملة</td>
+                            <td class="py-4 px-6">أداة تفعيل وتوليد تراخيص حزمة XRY Pro</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/30 transition-colors">
+                            <td class="py-4 px-6 font-bold text-slate-300">نظام التشغيل المطلوب</td>
+                            <td class="py-4 px-6 font-mono text-cyan-300">Windows 10 / 11 (64-bit)</td>
+                            <td class="py-4 px-6 font-mono text-cyan-300">Windows 10 / 11 (64-bit)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/30 transition-colors">
+                            <td class="py-4 px-6 font-bold text-slate-300">الذاكرة العشوائية (RAM)</td>
+                            <td class="py-4 px-6">8GB كحد أدنى (يفضل 16GB للأداء الفائق)</td>
+                            <td class="py-4 px-6">4GB كحد أدنى (خفيف وسريع الاستجابة)</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/30 transition-colors">
+                            <td class="py-4 px-6 font-bold text-slate-300">نوع الحزمة والاستضافة</td>
+                            <td class="py-4 px-6">أرشيف مضغوط RAR — استضافة MediaFire</td>
+                            <td class="py-4 px-6">ملف تنفيذي مضغوط — استضافة Google Drive</td>
+                        </tr>
+                        <tr class="hover:bg-slate-800/30 transition-colors">
+                            <td class="py-4 px-6 font-bold text-slate-300">حالة الاختبار</td>
+                            <td class="py-4 px-6 text-emerald-400 font-bold">مجربة ومستقرة 100%</td>
+                            <td class="py-4 px-6 text-emerald-400 font-bold">فعالة ومختبرة بنجاح</td>
+                        </tr>
+    <!-- قسم الدعم والتواصل المباشر عبر واتساب (Support & WhatsApp Banner) -->
+    <section id="support" class="py-16 lg:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border-[#25D366]/35">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#25D366]/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] text-xs font-bold mb-4">
+                    <span class="w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span>
+                    <span>EL-SOFT4GY DIRECT WHATSAPP SUPPORT</span>
+                </span>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">تواصل مباشر مع السوفتجي عبر واتساب</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
+                    للاستفسار عن التفعيل، حل مشاكل التثبيت والتعريفات، أو طلب أدوات وبوكسات برمجة الهواتف الحديثة — تواصل معنا مباشرة على رقم الدعم الفني:
+                </p>
+
+                <!-- عرض الرقم بشكل بارز -->
+                <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-slate-950/90 border border-cyan-500/30 mb-8 shadow-inner" dir="ltr">
+                    <span class="font-mono text-xl sm:text-2xl font-extrabold text-cyan-300 tracking-wider">01023586769</span>
+                    <span class="text-xs px-2.5 py-1 rounded-lg bg-[#25D366]/20 text-[#25D366] font-sans font-bold">+20 Egypt</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://wa.me/201023586769?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%D8%AC%D9%8A%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%20%D9%88%D9%8A%D8%B1" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-whatsapp text-white font-extrabold px-8 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>بدء محادثة واتساب الآن</span>
+                    </a>
+
+                    <button type="button" onclick="copyDownloadLink('01023586769', 'رقم واتساب السوفتجي (01023586769)')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>نسخ رقم الواتساب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- زر واتساب عائم في الزاوية السفلية اليمنى -->
+    <a href="https://wa.me/201023586769?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B3%D9%88%D9%81%D8%AA%D8%AC%D9%8A%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب مباشر" class="fixed bottom-6 right-6 z-50 group flex items-center gap-3">
+        <div class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg animate-whatsapp-pulse hover:scale-110 transition-transform">
+            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+        </div>
+        <span class="hidden sm:inline-block bg-slate-900/95 text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-[#25D366]/50 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            تواصل واتساب مباشر
+        </span>
+    </a>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-cyber-black border-t border-cyan-500/15 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- الشعار في الفوتر -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-slate-900 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="6" width="12" height="12" rx="2"/>
+                            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-mono font-bold text-base text-white">EL-SOFT<span class="text-cyan-400">4</span>GY</span>
+                        <span class="text-slate-400 text-xs block">السوفتجي لخدمات السوفت وير والتحليل الرقمي</span>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors">الرئيسية</a>
+                    <a href="#tools" class="hover:text-cyan-400 transition-colors">الأدوات</a>
+                    <a href="#specs" class="hover:text-cyan-400 transition-colors">المتطلبات التقنية</a>
+                    <a href="#support" class="hover:text-cyan-400 transition-colors">الدعم الفني</a>
+                </div>
+
+                <!-- حقوق النشر -->
+                <div class="text-xs sm:text-sm text-slate-400 text-center md:text-left">
+                    جميع الحقوق محفوظة &copy; <span id="current-year">2026</span> <strong class="text-cyan-400">EL-SOFT4GY - السوفتجي لخدمات السوفت وير</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- السكربتات التفاعلية -->
+    <script>
+        // تحديث السنة تلقائياً
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // التحكم بقائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // إغلاق القائمة عند الضغط على أي رابط بداخلها
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // دالة نسخ الرابط وإظهار إشعار Toast
+        let toastTimeout;
+        function copyDownloadLink(url, toolName) {
+            // استخدام عنصر نصي مؤقت لضمان النسخ في جميع المتصفحات وبيئات العرض
+            const tempInput = document.createElement('textarea');
+            tempInput.value = url;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط ' + toolName, 'الرابط جاهز الآن للّصق والتحميل.');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي', 'يرجى الضغط على زر التحميل المباشر.');
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        function showToast(title, description) {
+            const toast = document.getElementById('toast-notification');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+
+            toastTitle.textContent = title;
+            toastDesc.textContent = description;
+
+            // إظهار الإشعار
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
